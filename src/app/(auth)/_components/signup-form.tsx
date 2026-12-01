@@ -20,7 +20,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import toast from "react-hot-toast";
-import { FaEye, FaEyeSlash, FaGithub } from "react-icons/fa";
+import { FaEye, FaEyeSlash, FaGithub, FaCheckCircle } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
 
 type Provider = "google" | "github";
@@ -65,32 +65,70 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
         if (error) setError("");
     };
 
+    // ১. রিয়েল-টাইম পাসওয়ার্ড রুলস চেক
+    const passwordRules = [
+        {
+            label: "A minimum of 8 characters",
+            isValid: formData.password.length >= 8,
+        },
+        {
+            label: "Lower and uppercase letters",
+            isValid: /[a-z]/.test(formData.password) && /[A-Z]/.test(formData.password),
+        },
+        {
+            label: "At least 1 number",
+            isValid: /[0-9]/.test(formData.password),
+        },
+        {
+            label: "At least 1 symbol",
+            isValid: /[^a-zA-Z0-9]/.test(formData.password),
+        },
+    ];
 
+    // ২. পাসওয়ার্ড স্ট্রেংথ ক্যালকুলেশন
+    const passedCount = passwordRules.filter((rule) => rule.isValid).length;
 
+    const getStrengthDetails = () => {
+        if (formData.password.length === 0) {
+            return { label: "", color: "bg-muted", width: "w-0" };
+        }
+        switch (passedCount) {
+            case 0:
+            case 1:
+                return { label: "Weak", color: "bg-red-500", width: "w-1/4" };
+            case 2:
+                return { label: "Fair", color: "bg-amber-500", width: "w-2/4" };
+            case 3:
+                return { label: "Good", color: "bg-blue-500", width: "w-3/4" };
+            case 4:
+                return { label: "Very Strong", color: "bg-emerald-600", width: "w-full" };
+            default:
+                return { label: "", color: "bg-muted", width: "w-0" };
+        }
+    };
+
+    const strength = getStrengthDetails();
+
+    // Bug fix of validatePassword
     const validatePassword = (password: string, confirmPassword: string): boolean => {
-
-        if(/[a-z]/.test(password)) {
-            setError("Password must contain a lowercase character.")
+        if (password.length < 8) {
+            setError("Password must be at least 8 characters long.");
             return false;
         }
-
-        if(/[A-Z]/.test(password)) {
-            setError("Password must contain an uppercase character.")
+        if (!/[a-z]/.test(password) || !/[A-Z]/.test(password)) {
+            setError("Password must contain both lowercase and uppercase letters.");
             return false;
         }
-
-        if(/[^a-zA-Z0-9]/.test(password)) {
-            setError("Password must contain a special character.")
+        if (!/[0-9]/.test(password)) {
+            setError("Password must contain at least 1 number.");
             return false;
         }
-
-        if(password.length >= 8) {
-            setError("Password length must be 8.")
+        if (!/[^a-zA-Z0-9]/.test(password)) {
+            setError("Password must contain at least 1 symbol.");
             return false;
         }
-
-        if(password === confirmPassword) {
-            setError("Passwords don't match. Check both fields and try again.")
+        if (password !== confirmPassword) {
+            setError("Passwords don't match. Check both fields and try again.");
             return false;
         }
 
