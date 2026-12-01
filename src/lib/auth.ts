@@ -30,20 +30,25 @@ export const auth = betterAuth({
   socialProviders: {
     ...(githubClientId && githubClientSecret
       ? {
-          github: {
-            clientId: githubClientId,
-            clientSecret: githubClientSecret,
-          },
-        }
+        github: {
+          clientId: githubClientId,
+          clientSecret: githubClientSecret,
+          overrideUserInfoOnSignIn: true,
+        },
+      }
       : {}),
 
     ...(googleClientId && googleClientSecret
       ? {
-          google: {
-            clientId: googleClientId,
-            clientSecret: googleClientSecret,
-          },
-        }
+        google: {
+          clientId: googleClientId,
+          clientSecret: googleClientSecret,
+          overrideUserInfoOnSignIn: true,
+          mapProfileToUser: (profile) => ({
+            image: profile.picture,   // Google-এর picture claim → user.image
+          }),
+        },
+      }
       : {}),
   },
 
