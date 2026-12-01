@@ -292,9 +292,52 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
                                 </button>
                             </div>
 
-                            <FieldDescription>
-                                Must be at least 8 characters long.
-                            </FieldDescription>
+                            {/* Password Strength Bar এবং Tick Mark Checklist */}
+                            <div className="mt-3 space-y-3">
+                                {/* Strength Header & Progress Bar */}
+                                <div className="space-y-1.5">
+                                    <div className="flex items-center justify-between text-xs">
+                                        <span className="text-muted-foreground">
+                                            Password strength
+                                        </span>
+                                        <span className="font-medium text-foreground">
+                                            {strength.label}
+                                        </span>
+                                    </div>
+                                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+                                        <div
+                                            className={`h-full transition-all duration-300 ${strength.color} ${strength.width}`}
+                                        />
+                                    </div>
+                                </div>
+
+                                {/* Validation Checklist */}
+                                <ul className="space-y-2 text-xs">
+                                    {passwordRules.map((rule, index) => (
+                                        <li
+                                            key={String(index)}
+                                            className="flex items-center gap-2 transition-colors duration-200"
+                                        >
+                                            <FaCheckCircle
+                                                className={`size-4 shrink-0 transition-colors duration-200 ${
+                                                    rule.isValid
+                                                        ? "text-emerald-600"
+                                                        : "text-muted-foreground/35"
+                                                }`}
+                                            />
+                                            <span
+                                                className={
+                                                    rule.isValid
+                                                        ? "text-foreground font-medium"
+                                                        : "text-muted-foreground"
+                                                }
+                                            >
+                                                {rule.label}
+                                            </span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
                         </Field>
                         <Field>
                             <FieldLabel htmlFor="confirm-password">
