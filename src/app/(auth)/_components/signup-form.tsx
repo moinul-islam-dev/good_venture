@@ -32,6 +32,11 @@ type FormFields = {
     confirmPassword: string;
 };
 
+type PasswordValidationProps = {
+    password: string;
+    confirmPassword: string;
+};
+
 const initialData: FormFields = {
     name: "",
     email: "",
@@ -60,6 +65,37 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
         if (error) setError("");
     };
 
+
+
+    const validatePassword = (password: string, confirmPassword: string): boolean => {
+
+        if(/[a-z]/.test(password)) {
+            setError("Password must contain a lowercase character.")
+            return false;
+        }
+
+        if(/[A-Z]/.test(password)) {
+            setError("Password must contain an uppercase character.")
+            return false;
+        }
+
+        if(/[^a-zA-Z0-9]/.test(password)) {
+            setError("Password must contain a special character.")
+            return false;
+        }
+
+        if(password.length >= 8) {
+            setError("Password length must be 8.")
+            return false;
+        }
+
+        if(password === confirmPassword) {
+            setError("Passwords don't match. Check both fields and try again.")
+            return false;
+        }
+
+        return true;
+    };
     const handleSocialAuth = async (provider: Provider) => {
         // if (isSocialLoading) return;  // ইতিমধ্যে একটা OAuth চলছে? ইগনোর
         if (isBusy) return; // ইতিমধ্যে একটা OAuth চলছে? ইগনোর
@@ -96,10 +132,12 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
         // if (isSubmitting) return;
         if (isBusy) return;
 
-        if (formData.password !== formData.confirmPassword) {
-            setError("Passwords don't match. Check both fields and try again.");
-            return;
-        }
+        const isPasswordValid = validatePassword(
+            formData.password,
+            formData.confirmPassword
+        )
+
+        if(!isPasswordValid) return
 
         setError("");
         setIsSubmitting(true);
