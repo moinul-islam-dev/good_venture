@@ -10,22 +10,35 @@ import { Button } from "@/components/ui/button"
 import { FaCheckCircle, FaEye, FaEyeSlash } from "react-icons/fa"
 import { useState } from "react"
 import { resetUserPassword } from "@/lib/actions/auth-actions";
+import { useSearchParams } from "next/navigation";
 
 type FormFields = {
     newPassword: string,
     confirmNewPassword: string
 }
 
-export default function ResetPasswordForm({ token }: { token: string }) {
+export default function ResetPasswordForm() {
 
     const [formData, setFormData] = useState<FormFields>({
         newPassword: "",
         confirmNewPassword: ""
     })
+
+
+    const searchParams = useSearchParams();
+    const token = searchParams.get("token");
+    const urlError = searchParams.get("error");
+
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState("")
+    
+    const [error, setError] = useState(
+        urlError === "INVALID_TOKEN"
+            ? "This password reset link is invalid or has expired."
+            : ""
+    );
+
     const [success, setSuccess] = useState("")
 
     const handleChange = (field: keyof typeof formData, value: string) => {
@@ -110,8 +123,16 @@ export default function ResetPasswordForm({ token }: { token: string }) {
     const handleUpdatePassword = async (e?: React.FormEvent<HTMLFormElement>) => {
 
         e?.preventDefault();
+        setError("");
 
         if (isLoading) return;
+
+        if (!token) {
+            setError(
+                "Missing reset token. Please request a new password reset link."
+            );
+            return;
+        }
 
         const trimmedNewPassword = formData.newPassword.trim();
         const trimmedConfirmNewPassword = formData.confirmNewPassword.trim();
@@ -132,7 +153,7 @@ export default function ResetPasswordForm({ token }: { token: string }) {
 
         if (!isPasswordValid) return
 
-        setError("");
+        
         setIsLoading(true);
 
         try {
