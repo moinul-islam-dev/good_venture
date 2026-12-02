@@ -7,7 +7,7 @@
 import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
-import { FaEye, FaEyeSlash } from "react-icons/fa"
+import { FaCheckCircle, FaEye, FaEyeSlash } from "react-icons/fa"
 import { useState } from "react"
 import { resetUserPassword } from "@/lib/actions/auth-actions";
 
@@ -37,6 +37,76 @@ export default function ResetPasswordForm({ token }: { token: string }) {
         if (error) setError("")
     }
 
+
+    const passwordRules = [
+        {
+            label: "A minimum of 8 characters",
+            isValid: formData.newPassword.length >= 8,
+        },
+        {
+            label: "Lower and uppercase letters",
+            isValid: /[a-z]/.test(formData.newPassword) && /[A-Z]/.test(formData.newPassword),
+        },
+        {
+            label: "At least 1 number",
+            isValid: /[0-9]/.test(formData.newPassword),
+        },
+        {
+            label: "At least 1 symbol",
+            isValid: /[^a-zA-Z0-9]/.test(formData.newPassword),
+        },
+    ];
+
+    // ২. পাসওয়ার্ড স্ট্রেংথ ক্যালকুলেশন
+    const passedCount = passwordRules.filter((rule) => rule.isValid).length;
+
+    const getStrengthDetails = () => {
+        if (formData.newPassword.length === 0) {
+            return { label: "", color: "bg-muted", width: "w-0" };
+        }
+        switch (passedCount) {
+            case 0:
+            case 1:
+                return { label: "Weak", color: "bg-red-500", width: "w-1/4" };
+            case 2:
+                return { label: "Fair", color: "bg-amber-500", width: "w-2/4" };
+            case 3:
+                return { label: "Good", color: "bg-blue-500", width: "w-3/4" };
+            case 4:
+                return { label: "Very Strong", color: "bg-emerald-600", width: "w-full" };
+            default:
+                return { label: "", color: "bg-muted", width: "w-0" };
+        }
+    };
+
+    const strength = getStrengthDetails();
+
+    // Bug fix of validatePassword
+    const validatePassword = (password: string, confirmPassword: string): boolean => {
+        if (password.length < 8) {
+            setError("Password must be at least 8 characters long.");
+            return false;
+        }
+        if (!/[a-z]/.test(password) || !/[A-Z]/.test(password)) {
+            setError("Password must contain both lowercase and uppercase letters.");
+            return false;
+        }
+        if (!/[0-9]/.test(password)) {
+            setError("Password must contain at least 1 number.");
+            return false;
+        }
+        if (!/[^a-zA-Z0-9]/.test(password)) {
+            setError("Password must contain at least 1 symbol.");
+            return false;
+        }
+        if (password !== confirmPassword) {
+            setError("Passwords don't match. Check both fields and try again.");
+            return false;
+        }
+
+        return true;
+    };
+
     const handleUpdatePassword = async (e?: React.FormEvent<HTMLFormElement>) => {
 
         e?.preventDefault();
@@ -52,10 +122,15 @@ export default function ResetPasswordForm({ token }: { token: string }) {
 
             if (!trimmedConfirmNewPassword) setError("Please Confirm New Password.");
 
-            
-
             return;
         }
+
+        const isPasswordValid = validatePassword(
+            formData.newPassword,
+            formData.confirmNewPassword
+        )
+
+        if (!isPasswordValid) return
 
         setError("");
         setIsLoading(true);
@@ -146,6 +221,52 @@ export default function ResetPasswordForm({ token }: { token: string }) {
                             )}
                         </button>
 
+                    </div>
+
+                    {/* Password Strength Bar এবং Tick Mark Checklist */}
+                    <div className="mt-3 space-y-3">
+                        {/* Strength Header & Progress Bar */}
+                        <div className="space-y-1.5">
+                            <div className="flex items-center justify-between text-xs">
+                                <span className="text-muted-foreground">
+                                    Password strength
+                                </span>
+                                <span className="font-medium text-foreground">
+                                    {strength.label}
+                                </span>
+                            </div>
+                            <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+                                <div
+                                    className={`h-full transition-all duration-300 ${strength.color} ${strength.width}`}
+                                />
+                            </div>
+                        </div>
+
+                        {/* Validation Checklist */}
+                        <ul className="space-y-2 text-xs">
+                            {passwordRules.map((rule, index) => (
+                                <li
+                                    key={String(index)}
+                                    className="flex items-center gap-2 transition-colors duration-200"
+                                >
+                                    <FaCheckCircle
+                                        className={`size-4 shrink-0 transition-colors duration-200 ${rule.isValid
+                                                ? "text-emerald-600"
+                                                : "text-muted-foreground/35"
+                                            }`}
+                                    />
+                                    <span
+                                        className={
+                                            rule.isValid
+                                                ? "text-foreground font-medium"
+                                                : "text-muted-foreground"
+                                        }
+                                    >
+                                        {rule.label}
+                                    </span>
+                                </li>
+                            ))}
+                        </ul>
                     </div>
 
                 </div>

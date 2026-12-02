@@ -1,7 +1,6 @@
 import { headers } from "next/headers";
 import ResetPasswordForm from "../_components/reset-password-form";
 import { auth } from "@/lib/auth";
-import { redirect } from "next/navigation";
 import Link from "next/link";
 
 export default async function Page() {
