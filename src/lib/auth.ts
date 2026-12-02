@@ -28,15 +28,15 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
 
-    sendResetPassword: async ({user, url, token}, request) => {
-      void sendEmail({
+    sendResetPassword: async ({ user, url }) => {
+      await sendEmail({
         to: user.email,
         subject: "Reset your password",
-        text: `Click the link to reset your password: ${url}`,
+        text: `We received a request to reset your password. Follow this link to choose a new one: ${url}\n\nIf you didn't request this, you can safely ignore this email.`,
+        html: `<p>We received a request to reset your password.</p><p><a href="${url}">Choose a new password</a></p><p>If you didn't request this, you can safely ignore this email.</p>`,
       });
     },
-    onPasswordReset: async ({ user }, request) => {
-      // your logic here
+    onPasswordReset: async ({ user }) => {
       console.log(`Password for user ${user.email} has been reset.`);
     },
   },
