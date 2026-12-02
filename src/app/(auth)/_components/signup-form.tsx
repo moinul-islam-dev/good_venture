@@ -236,6 +236,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
                                 disabled={isBusy}
                                 required
                             />
+
                         </Field>
                         <Field>
                             <FieldLabel htmlFor="email">Email</FieldLabel>
@@ -256,6 +257,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
                                 with anyone else.
                             </FieldDescription>
                         </Field>
+                        
                         <Field>
                             <FieldLabel htmlFor="password">Password</FieldLabel>
 
