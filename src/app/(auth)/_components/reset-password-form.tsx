@@ -9,12 +9,83 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { FaEye, FaEyeSlash } from "react-icons/fa"
 import { useState } from "react"
+import { resetUserPassword } from "@/lib/actions/auth-actions";
 
-export default function ResetPasswordForm() {
+type FormFields = {
+    newPassword: string,
+    confirmNewPassword: string
+}
 
+export default function ResetPasswordForm({ token }: { token: string }) {
+
+    const [formData, setFormData] = useState<FormFields>({
+        newPassword: "",
+        confirmNewPassword: ""
+    })
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
+    const [error, setError] = useState("")
+    const [success, setSuccess] = useState("")
+
+    const handleChange = (field: keyof typeof formData, value: string) => {
+        setFormData((prev) => ({
+            ...prev,
+            [field]: value
+        }))
+
+        if (error) setError("")
+    }
+
+    const handleUpdatePassword = async (e?: React.FormEvent<HTMLFormElement>) => {
+
+        e?.preventDefault();
+
+        if (isLoading) return;
+
+        const trimmedNewPassword = formData.newPassword.trim();
+        const trimmedConfirmNewPassword = formData.confirmNewPassword.trim();
+
+        if (!trimmedNewPassword || !trimmedConfirmNewPassword) {
+
+            if (!trimmedNewPassword) setError("Please Enter New Password.");
+
+            if (!trimmedConfirmNewPassword) setError("Please Confirm New Password.");
+
+            
+
+            return;
+        }
+
+        setError("");
+        setIsLoading(true);
+
+        try {
+
+            const res = await resetUserPassword({
+                newPassword: trimmedNewPassword,
+                token
+            })
+
+            if (!res.success) {
+                setError(res.message ?? "Could not send reset link.");
+                return;
+            }
+
+            setSuccess(res.message ?? "Research link sent - check your email.")
+
+        }
+
+        catch (err) {
+            console.error("Password reset error:", err);
+            setError("Something went wrong. Please try again.");
+        }
+
+        finally {
+            setIsLoading(false);
+        }
+
+    }
 
     return (
         <div className="mx-auto max-w-md space-y-6">
@@ -27,11 +98,22 @@ export default function ResetPasswordForm() {
                 </p>
             </div>
 
-            <form className="space-y-4">
+            <form className="space-y-4" onSubmit={handleUpdatePassword}>
+
+                {error && (
+                    <p role="alert" className="text-sm text-destructive">
+                        {error}
+                    </p>
+                )}
+                {success && (
+                    <p className="text-sm text-green-600">
+                        {success}
+                    </p>
+                )}
 
                 <div className="space-y-2">
 
-                    <Label htmlFor="password">New Password</Label>
+                    <Label htmlFor="new-password">New Password</Label>
 
                     <div className="relative">
 
@@ -40,6 +122,7 @@ export default function ResetPasswordForm() {
                             name="newPassword"
                             type={showPassword ? "text" : "password"}
                             autoComplete="new-password"
+                            onChange={(e) => handleChange("newPassword", e.target.value)}
                             minLength={8}
                             placeholder="Enter your new  password. "
                             className="pr-10"
@@ -70,7 +153,7 @@ export default function ResetPasswordForm() {
 
                 <div className="space-y-2">
 
-                    <Label htmlFor="password">Confirm Password</Label>
+                    <Label htmlFor="confirm-password">Confirm Password</Label>
 
                     <div className="relative">
 
@@ -79,6 +162,7 @@ export default function ResetPasswordForm() {
                             name="confirmPassword"
                             type={showConfirmPassword ? "text" : "password"}
                             placeholder="Confirm your new  password. "
+                            onChange={(e) => handleChange("confirmNewPassword", e.target.value)}
                             autoComplete="new-password"
                             minLength={8}
                             required
