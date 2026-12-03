@@ -28,6 +28,12 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
 
+    // Reset link expires after 15 minutes
+    resetPasswordTokenExpiresIn: 15 * 60,
+
+    // Revoke all active sessions after password reset
+    revokeSessionsOnPasswordReset: true,
+
     sendResetPassword: async ({ user, url }) => {
       await sendEmail({
         to: user.email,
@@ -43,25 +49,25 @@ export const auth = betterAuth({
   socialProviders: {
     ...(githubClientId && githubClientSecret
       ? {
-        github: {
-          clientId: githubClientId,
-          clientSecret: githubClientSecret,
-          overrideUserInfoOnSignIn: true,
-        },
-      }
+          github: {
+            clientId: githubClientId,
+            clientSecret: githubClientSecret,
+            overrideUserInfoOnSignIn: true,
+          },
+        }
       : {}),
 
     ...(googleClientId && googleClientSecret
       ? {
-        google: {
-          clientId: googleClientId,
-          clientSecret: googleClientSecret,
-          overrideUserInfoOnSignIn: true,
-          mapProfileToUser: (profile) => ({
-            image: profile.picture,   // Google-এর picture claim → user.image
-          }),
-        },
-      }
+          google: {
+            clientId: googleClientId,
+            clientSecret: googleClientSecret,
+            overrideUserInfoOnSignIn: true,
+            mapProfileToUser: (profile) => ({
+              image: profile.picture, // Google-এর picture claim → user.image
+            }),
+          },
+        }
       : {}),
   },
 

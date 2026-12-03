@@ -2,7 +2,6 @@
 
 import { headers } from "next/headers";
 import { auth } from "../auth";
-import { success } from "better-auth";
 
 interface SignUpProps {
   name: string;

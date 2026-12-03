@@ -1,7 +1,11 @@
 "use client";
 
-import { cn } from "@/lib/utils";
-
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import toast from "react-hot-toast";
+import { FaEye, FaEyeSlash, FaGithub } from "react-icons/fa";
+import { FcGoogle } from "react-icons/fc";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -17,14 +21,9 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import Link from "next/link";
-import { useState } from "react";
-import { signIn, signInSocial } from "@/lib/actions/auth-actions";
-import { useRouter } from "next/navigation";
-import toast from "react-hot-toast";
-import { FaEye, FaEyeSlash, FaGithub } from "react-icons/fa";
-import { FcGoogle } from "react-icons/fc";
 import { Separator } from "@/components/ui/separator";
+import { signIn, signInSocial } from "@/lib/actions/auth-actions";
+import { cn } from "@/lib/utils";
 
 type Provider = "google" | "github";
 
@@ -33,12 +32,17 @@ interface FormFields {
   password: string;
 }
 
+interface LoginFormProps extends React.ComponentProps<"div"> {
+  passwordReset?: string;
+}
+
 const initialData: FormFields = { email: "", password: "" };
 
 export function LoginForm({
+  passwordReset,
   className,
   ...props
-}: React.ComponentProps<"div">) {
+}: LoginFormProps) {
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSocialLoading, setIsSocialLoading] = useState<Provider | null>(null);
@@ -95,11 +99,24 @@ export function LoginForm({
     if (isBusy) return;
 
     setError("");
+
+    const trimmedEmail = formData.email.trim();
+
+    if (!trimmedEmail) {
+      setError("Please Enter Email.");
+      return;
+    }
+
+    if (!formData.password) {
+      setError("Please Enter Password.");
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
       const res = await signIn({
-        email: formData.email,
+        email: trimmedEmail,
         password: formData.password,
       });
 
@@ -130,6 +147,13 @@ export function LoginForm({
           </CardDescription>
         </CardHeader>
         <CardContent>
+          {passwordReset === "success" && (
+            <p className="text-sm text-green-600">
+              Your password has been reset successfully. Please sign in with
+              your new password.
+            </p>
+          )}
+
           <form onSubmit={handleEmailAuth}>
             <FieldGroup>
               {error && (
@@ -156,7 +180,7 @@ export function LoginForm({
                 <div className="flex items-center">
                   <FieldLabel htmlFor="password">Password</FieldLabel>
                   <Link
-                    href="#"
+                    href="/forgot-password"
                     className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
                   >
                     Forgot your password?

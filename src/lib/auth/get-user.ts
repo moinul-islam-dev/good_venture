@@ -1,7 +1,7 @@
 // src/lib/auth/get-user.ts
 import "server-only";
-import { cache } from "react";
 import { headers } from "next/headers";
+import { cache } from "react";
 import { auth } from "../auth";
 
 // export const getCurrentUser = cache(async () => {
