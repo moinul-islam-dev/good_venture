@@ -4,6 +4,12 @@ A learning-focused frontend project for a Social Event Management application, d
 
 This repository contains the client-side implementation, while the backend is maintained in a separate repository.
 
+## Live Demo
+
+[Visit Live Website](<https://good-venture-client.vercel.app>)
+
+
+
 ## Technologies Used
 
 - **Framework:** Next.js
