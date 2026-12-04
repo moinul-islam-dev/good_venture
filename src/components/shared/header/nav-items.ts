@@ -10,16 +10,8 @@ export const navItems: NavItem[] = [
     href: "/",
   },
   {
-    label: "Explore Events",
-    href: "/notes",
-  },
-  {
-    label: "How It Works",
-    href: "/how-it-works",
-  },
-  {
-    label: "About Us",
-    href: "/about",
+    label: "Upcoming Events",
+    href: "/upcoming-events",
   },
 ];
 
