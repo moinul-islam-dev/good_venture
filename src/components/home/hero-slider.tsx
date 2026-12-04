@@ -167,11 +167,11 @@ export function HeroSlider() {
 
                     {/* CTA Buttons */}
                     <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                      <Button
+                      {/* <Button
                         className="h-12 rounded-full bg-brand px-7 text-[14px] font-bold text-brand-foreground shadow-none transition-all hover:bg-brand/90 hover:shadow-[0_0_28px_rgba(199,244,67,0.45)]"
                       >
                         <Link
-                          href="/notes"
+                          href={`/upcoming-events/${event._id}`}
                           className="inline-flex items-center gap-2"
                         >
                           <span>Explore Events</span>
@@ -181,7 +181,7 @@ export function HeroSlider() {
                             className="shrink-0"
                           />
                         </Link>
-                      </Button>
+                      </Button> */}
 
                       <Button
                         variant="outline"

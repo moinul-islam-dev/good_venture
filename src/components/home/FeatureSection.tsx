@@ -274,11 +274,11 @@ export function FeaturesSection() {
           </div>
 
           <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto">
-            <Button
+            {/* <Button
               className="h-11 flex-1 rounded-full bg-brand px-6 text-sm font-bold text-brand-foreground hover:bg-brand/90 sm:flex-initial"
             >
-              <Link href="/notes">Browse All Events</Link>
-            </Button>
+              <Link href={`/upcoming-events/${event._id}`}>Browse All Events</Link>
+            </Button> */}
 
             <Button
               variant="outline"
