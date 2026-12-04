@@ -192,7 +192,7 @@ export function MobileNavMenu({ navItems, user }: MobileNavMenuProps) {
                 </Button>
 
                 <Link
-                  href="/register"
+                  href="/signup"
                   onClick={() => setOpen(false)}
                   className="flex h-11 w-full items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground transition-all duration-200 hover:bg-primary/90"
                 >

@@ -66,7 +66,7 @@ export function DesktopUserMenu({ user }: DesktopUserMenuProps) {
         <Button
           className="h-10 rounded-full bg-primary px-5 text-[14px] font-semibold text-primary-foreground shadow-xs transition-all hover:bg-primary/90"
         >
-          <Link href="/register">Register</Link>
+          <Link href="/signup">Register</Link>
         </Button>
       </div>
     );
