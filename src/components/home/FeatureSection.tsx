@@ -31,7 +31,7 @@ const FEATURES = [
       "Find verified winter clothing distributions, blanket drives, and community relief events happening across districts near you.",
     icon: Location01Icon,
     cardAccent: "bg-note-lime text-foreground",
-    href: "/notes",
+    href: "/upcoming-events",
     ctaLabel: "Explore Events",
   },
   {
@@ -64,8 +64,8 @@ const FEATURES = [
       "Every event includes clear location details, date timelines, and live attendee counts so donors and volunteers know where help goes.",
     icon: CheckmarkBadge01Icon,
     cardAccent: "bg-note-amber text-foreground",
-    href: "/how-it-works",
-    ctaLabel: "See How It Works",
+    href: "/manage-events",
+    ctaLabel: "Manage Your Events",
   },
 ] as const;
 
@@ -274,11 +274,11 @@ export function FeaturesSection() {
           </div>
 
           <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto">
-            {/* <Button
-              className="h-11 flex-1 rounded-full bg-brand px-6 text-sm font-bold text-brand-foreground hover:bg-brand/90 sm:flex-initial"
+            <Button
+              className="h-11 flex-1 rounded-full bg-brand px-6 text-sm font-bold text-black hover:bg-brand/90 sm:flex-initial"
             >
-              <Link href={`/upcoming-events/${event._id}`}>Browse All Events</Link>
-            </Button> */}
+              <Link href="/upcoming-events">Browse All Events</Link>
+            </Button>
 
             <Button
               variant="outline"
