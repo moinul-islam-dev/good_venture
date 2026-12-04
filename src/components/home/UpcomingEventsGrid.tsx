@@ -103,7 +103,7 @@ function EventCard({ event }: { event: EventItem }) {
                     className="w-full rounded-2xl bg-brand text-black hover:bg-brand/90 font-semibold py-5"
                 >
                     <Link
-                        href={`/events/${event._id}`}
+                        href={`/upcoming-events/${event._id}`}
                         className="flex items-center justify-center gap-2"
                     >
                         <span>View Event</span>
@@ -161,8 +161,8 @@ export default function UpcomingEventsGrid({
                                 >
                                     <div
                                         className={`h-full transition-all duration-300 ease-out ${isCenter
-                                                ? "scale-100 opacity-100 blur-none"
-                                                : "scale-[0.91] opacity-60 blur-[1.5px]"
+                                            ? "scale-100 opacity-100 blur-none"
+                                            : "scale-[0.91] opacity-60 blur-[1.5px]"
                                             }`}
                                     >
                                         <EventCard event={event} />

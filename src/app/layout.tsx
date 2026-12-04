@@ -4,6 +4,7 @@ import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import { ThemeProvider } from "@/components/theme-provider/theme-provider";
 import Navbar from "@/components/shared/header/Navbar";
+import Footer from "@/components/shared/footer/Footer";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-jakarta-sans",
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Toaster position="top-right" />
           <Navbar />
           {children}
+          <Footer />
         </ThemeProvider>
       </body>
     </html>

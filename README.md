@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Social Event Management — Frontend
+
+A learning-focused frontend project for a Social Event Management application, developed to practice modern frontend development and full-stack application integration.
+
+This repository contains the client-side implementation, while the backend is maintained in a separate repository.
+
+## Technologies Used
+
+- **Framework:** Next.js
+- **Library:** React
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **UI Components:** Shadcn UI
+- **Icons:** Huge Icons
+- **Code Formatting & Linting:** Biome
+- **Notifications:** React Hot Toast
+- **Database:** MongoDB (through the backend)
+
+## Features
+
+- Modern and responsive user interface.
+- Reusable UI components using Shadcn UI.
+- Type-safe development with TypeScript.
+- Utility-first styling with Tailwind CSS.
+- Icon integration using Huge Icons.
+- Toast notifications using React Hot Toast.
+- Backend API integration for application data and operations.
+
+## Screenshots
+
+### Home Page
+![Home Page](./screenshots/home-page.png)
+
+### Events Page
+![Events Page](./screenshots/events-page.png)
+
+### Event Details
+![Event Details](./screenshots/event-details.png)
+
+### Authentication
+![Login Page](./screenshots/login-page.png)
+
+
 
 ## Getting Started
 
-First, run the development server:
+Follow these steps to run the project locally.
+
+### 1. Clone the Repository
+
+```bash
+git clone <repository-url>
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd <project-folder>
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env.local` file in the root directory and configure the required environment variables.
+
+```env
+NEXT_PUBLIC_API_URL=your_backend_api_url
+```
+
+*Update the environment variables according to your actual project configuration.*
+
+### 5. Run the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Related Repository
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Backend:** [Backend Repository](<backend-repository-url>)
 
-## Learn More
+The backend is developed separately using Node.js, Express.js, JavaScript, and MongoDB.
 
-To learn more about Next.js, take a look at the following resources:
+## Project Purpose
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This project is developed for learning and practicing frontend and full-stack web development. The primary focus is understanding Next.js, React, TypeScript, component-based architecture, UI development, and frontend-backend integration.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Note:** This is a learning project, not a production-ready application.

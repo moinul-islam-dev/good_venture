@@ -226,11 +226,10 @@ export default function JoinedEventsPage() {
                       </span>
 
                       <span
-                        className={`absolute top-4 right-4 px-3 py-1 rounded-full text-[11px] font-bold shadow-sm ${
-                          isPast
+                        className={`absolute top-4 right-4 px-3 py-1 rounded-full text-[11px] font-bold shadow-sm ${isPast
                             ? "bg-muted/95 text-muted-foreground"
                             : "bg-black/80 text-white"
-                        }`}
+                          }`}
                       >
                         {isPast ? "Completed" : "Upcoming"}
                       </span>
@@ -285,7 +284,7 @@ export default function JoinedEventsPage() {
                       className="w-full rounded-2xl bg-brand text-black hover:bg-brand/90 font-semibold py-5"
                     >
                       <Link
-                        href={`/events/${event._id}`}
+                        href={`/upcoming-events/${event._id}`}
                         className="flex items-center justify-center gap-2"
                       >
                         <span>View Event Details</span>
