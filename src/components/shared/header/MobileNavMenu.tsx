@@ -40,9 +40,9 @@ interface MobileNavMenuProps {
 }
 
 const menuIcons = {
-  "/dashboard/manage-events": Calendar03Icon,
-  "/dashboard/create-event": AddCircleIcon,
-  "/dashboard/joined-events": Ticket01Icon,
+  "/manage-events": Calendar03Icon,
+  "/create-event": AddCircleIcon,
+  "/joined-events": Ticket01Icon,
 } as const;
 
 export function MobileNavMenu({ navItems, user }: MobileNavMenuProps) {
