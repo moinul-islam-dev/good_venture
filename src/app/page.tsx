@@ -1,22 +1,14 @@
-import Image from "next/image";
-import React from "react";
-import { getCurrentUser } from "@/lib/auth/get-user";
+import FeaturesSection from '@/components/home/FeatureSection';
+import Hero from '@/components/home/Hero';
+import React from 'react';
 
-const page = async () => {
-  const user = await getCurrentUser();
-
+const HomePage = () => {
   return (
     <div>
-      {user.user?.image && (
-        <Image
-          src={user.user?.image}
-          alt={user.user.name.toUpperCase()}
-          width={150}
-          height={150}
-        />
-      )}
+      <Hero />
+      <FeaturesSection />
     </div>
   );
 };
 
-export default page;
+export default HomePage;

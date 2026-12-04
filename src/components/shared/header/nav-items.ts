@@ -26,14 +26,14 @@ export const navItems: NavItem[] = [
 export const userMenuItems = [
   {
     label: "Manage Events",
-    href: "/dashboard/manage-events",
+    href: "/manage-events",
   },
   {
     label: "Create Event",
-    href: "/dashboard/create-event",
+    href: "/create-event",
   },
   {
     label: "Joined Events",
-    href: "/dashboard/joined-events",
+    href: "/joined-events",
   },
 ] as const;

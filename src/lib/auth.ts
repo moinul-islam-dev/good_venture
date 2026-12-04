@@ -3,6 +3,8 @@ import { betterAuth } from "better-auth";
 import { nextCookies } from "better-auth/next-js";
 import { MongoClient } from "mongodb";
 import { sendEmail } from "./email";
+import { jwt } from "better-auth/plugins"
+
 
 const mongoURI = process.env.MONGO_URI;
 
@@ -49,27 +51,36 @@ export const auth = betterAuth({
   socialProviders: {
     ...(githubClientId && githubClientSecret
       ? {
-          github: {
-            clientId: githubClientId,
-            clientSecret: githubClientSecret,
-            overrideUserInfoOnSignIn: true,
-          },
-        }
+        github: {
+          clientId: githubClientId,
+          clientSecret: githubClientSecret,
+          overrideUserInfoOnSignIn: true,
+        },
+      }
       : {}),
 
     ...(googleClientId && googleClientSecret
       ? {
-          google: {
-            clientId: googleClientId,
-            clientSecret: googleClientSecret,
-            overrideUserInfoOnSignIn: true,
-            mapProfileToUser: (profile) => ({
-              image: profile.picture, // Google-এর picture claim → user.image
-            }),
-          },
-        }
+        google: {
+          clientId: googleClientId,
+          clientSecret: googleClientSecret,
+          overrideUserInfoOnSignIn: true,
+          mapProfileToUser: (profile) => ({
+            image: profile.picture, // Google-এর picture claim → user.image
+          }),
+        },
+      }
       : {}),
   },
 
-  plugins: [nextCookies()],
+  plugins: [nextCookies(), jwt()],
+
+  session: {
+    cookieCache: {
+      enabled: true,
+      strategy: "jwt",
+      maxAge: 7 * 24 * 60 * 60, // 7 days
+    },
+  },
+
 });

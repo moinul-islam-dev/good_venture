@@ -118,10 +118,9 @@ export function DesktopUserMenu({ user }: DesktopUserMenuProps) {
 
             <DropdownMenuItem
               className="cursor-pointer rounded-xl px-2.5 py-2 text-[14px] font-medium text-foreground focus:bg-accent"
-  
             >
               <Link
-                href="/dashboard/manage-events"
+                href="/manage-events"
                 className="flex w-full items-center gap-2.5"
               >
                 <HugeiconsIcon
@@ -135,10 +134,9 @@ export function DesktopUserMenu({ user }: DesktopUserMenuProps) {
 
             <DropdownMenuItem
               className="cursor-pointer rounded-xl px-2.5 py-2 text-[14px] font-medium text-foreground focus:bg-accent"
-  
             >
               <Link
-                href="/dashboard/create-event"
+                href="/create-event"
                 className="flex w-full items-center gap-2.5"
               >
                 <HugeiconsIcon
@@ -152,10 +150,9 @@ export function DesktopUserMenu({ user }: DesktopUserMenuProps) {
 
             <DropdownMenuItem
               className="cursor-pointer rounded-xl px-2.5 py-2 text-[14px] font-medium text-foreground focus:bg-accent"
-  
             >
               <Link
-                href="/dashboard/joined-events"
+                href="/joined-events"
                 className="flex w-full items-center gap-2.5"
               >
                 <HugeiconsIcon
