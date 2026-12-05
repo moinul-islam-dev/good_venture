@@ -9,6 +9,7 @@ import { DesktopUserMenu } from "./DesktopUserMenu";
 import { NavLinks } from "./NavLinks";
 import { MobileNavMenu } from "./MobileNavMenu";
 import { ThemeToggle } from "@/components/theme-provider/ThemeToggle";
+import UserNavActions from "./UserNavActions";
 
 const Navbar = async () => {
   const session = await auth.api.getSession({
@@ -68,6 +69,8 @@ const Navbar = async () => {
                 : null
             }
           />
+
+          {/* <UserNavActions /> */}
         </div>
       </div>
     </header>

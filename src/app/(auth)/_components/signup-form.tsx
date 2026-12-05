@@ -28,6 +28,7 @@ type Provider = "google" | "github";
 type FormFields = {
   name: string;
   email: string;
+  photoUrl: string; // 👈
   password: string;
   confirmPassword: string;
 };
@@ -35,6 +36,7 @@ type FormFields = {
 const initialData: FormFields = {
   name: "",
   email: "",
+  photoUrl: "", // 👈
   password: "",
   confirmPassword: "",
 };
@@ -175,6 +177,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
 
     const trimmedName = formData.name.trim();
     const trimmedEmail = formData.email.trim();
+    const trimmedPhotoUrl = formData.photoUrl.trim(); // 👈
     const { password, confirmPassword } = formData;
 
     if (!trimmedName || !trimmedEmail || !password || !confirmPassword) {
@@ -193,6 +196,20 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
 
     if (!isPasswordValid) return;
 
+    // 👇 Photo URL Validation 
+    if (trimmedPhotoUrl) {
+      try {
+        const parsed = new URL(trimmedPhotoUrl);
+        if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+          setError("Photo URL must start with http:// or https://");
+          return;
+        }
+      } catch {
+        setError("Please enter a valid Photo URL.");
+        return;
+      }
+    }
+
     setError("");
     setIsSubmitting(true);
 
@@ -201,6 +218,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
         name: trimmedName,
         email: trimmedEmail,
         password,
+        image: trimmedPhotoUrl || undefined, // 👈
       });
 
       if (!res.success || !res.user) {
@@ -273,6 +291,26 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
               </FieldDescription>
             </Field>
 
+
+            <Field>
+              <FieldLabel htmlFor="photoUrl">Photo URL (Optional)</FieldLabel>
+
+              <Input
+                id="photoUrl"
+                name="photoUrl"
+                type="url"
+                value={formData.photoUrl}
+                placeholder="https://example.com/your-avatar.jpg"
+                onChange={(e) => handleChange("photoUrl", e.target.value)}
+                disabled={isBusy}
+              />
+
+              <FieldDescription>
+                Paste a direct link to your profile picture.
+              </FieldDescription>
+            </Field>
+
+
             <Field>
               <FieldLabel htmlFor="password">Password</FieldLabel>
 
@@ -334,11 +372,10 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
                       className="flex items-center gap-2 transition-colors duration-200"
                     >
                       <FaCheckCircle
-                        className={`size-4 shrink-0 transition-colors duration-200 ${
-                          rule.isValid
+                        className={`size-4 shrink-0 transition-colors duration-200 ${rule.isValid
                             ? "text-emerald-600"
                             : "text-muted-foreground/35"
-                        }`}
+                          }`}
                       />
                       <span
                         className={

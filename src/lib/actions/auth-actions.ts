@@ -22,7 +22,7 @@ export const signUp = async ({ name, email, password, image }: SignUpProps) => {
         name,
         email,
         password,
-        image,
+        image: image || undefined,
         callbackURL: "/",
       },
 
