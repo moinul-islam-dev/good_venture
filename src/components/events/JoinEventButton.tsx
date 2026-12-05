@@ -33,8 +33,17 @@ export default function JoinEventButton({
   const [joining, setJoining] = useState(false);
 
   const userEmail = session?.user?.email;
-  const isOrganizer = Boolean(userEmail && userEmail === organizerEmail);
-  const hasJoined = Boolean(userEmail && members.includes(userEmail));
+  const normalizedUserEmail = userEmail?.toLowerCase();
+
+  const isOrganizer = Boolean(
+    normalizedUserEmail &&
+    normalizedUserEmail === organizerEmail.toLowerCase()
+  );
+
+  const hasJoined = Boolean(
+    normalizedUserEmail &&
+    members.some((member) => member.toLowerCase() === normalizedUserEmail)
+  );
 
   const handleJoin = async () => {
     // ১. লগইন না থাকলে লগইন পেজে পাঠানো
@@ -60,23 +69,32 @@ export default function JoinEventButton({
         {
           method: "POST",
           headers: {
-            "Content-Type": "application/json",
             Authorization: `Bearer ${tokenData.token}`,
           },
-          body: JSON.stringify({ email: userEmail }),
         }
       );
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+
+      if (res.status === 401) {
+        toast.error("Your session expired. Please log in again.");
+        router.push("/login");
+        return;
+      }
 
       if (!res.ok) {
         toast.error(data.message || data.msg || "Failed to join event.");
         return;
       }
 
+      const email = userEmail.toLowerCase();
+
       setMembers((prev) =>
-        prev.includes(userEmail) ? prev : [...prev, userEmail]
+        prev.some((member) => member.toLowerCase() === email)
+          ? prev
+          : [...prev, email]
       );
+
       toast.success("You have successfully joined this event!");
       router.refresh();
     } catch {

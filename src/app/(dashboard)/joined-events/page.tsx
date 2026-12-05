@@ -84,7 +84,12 @@ export default function JoinedEventsPage() {
           }
         );
 
-        const data = await res.json();
+        if (res.status === 401) {
+          router.push("/login");
+          return;
+        }
+
+        const data = await res.json().catch(() => ({}));
 
         if (!res.ok) {
           setError(data.message || data.msg || "Failed to load joined events.");

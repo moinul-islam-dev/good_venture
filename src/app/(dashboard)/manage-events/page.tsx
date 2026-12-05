@@ -118,7 +118,12 @@ export default function ManageEventsPage() {
           }
         );
 
-        const data = await res.json();
+        if (res.status === 401) {
+          router.push("/login");
+          return;
+        }
+
+        const data = await res.json().catch(() => ({}));
 
         if (!res.ok) {
           setError(data.message || data.msg || "Failed to load your events.");
@@ -160,6 +165,16 @@ export default function ManageEventsPage() {
       return;
     }
 
+    if (
+      !title.trim() ||
+      !location.trim() ||
+      !description.trim() ||
+      !thumbnailUrl.trim()
+    ) {
+      setUpdateError("Please fill in all required fields.");
+      return;
+    }
+
     try {
       setUpdating(true);
 
@@ -170,14 +185,14 @@ export default function ManageEventsPage() {
         return;
       }
 
+      // organizerEmail is derived from the verified JWT on the server.
       const updatedPayload = {
-        title,
+        title: title.trim(),
         eventType,
         eventDate,
-        location,
-        thumbnailUrl,
-        description,
-        organizerEmail: session.user.email,
+        location: location.trim(),
+        thumbnailUrl: thumbnailUrl.trim(),
+        description: description.trim(),
       };
 
       const res = await fetch(
@@ -192,7 +207,13 @@ export default function ManageEventsPage() {
         }
       );
 
-      const data = await res.json();
+      if (res.status === 401) {
+        toast.error("Your session expired. Please log in again.");
+        router.push("/login");
+        return;
+      }
+
+      const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
         setUpdateError(data.message || data.msg || "Failed to update event.");
@@ -230,9 +251,7 @@ export default function ManageEventsPage() {
       }
 
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_SERVER_BASE_URL}/events/${deletingEvent._id}?email=${encodeURIComponent(
-          session.user.email
-        )}`,
+        `${process.env.NEXT_PUBLIC_SERVER_BASE_URL}/events/${deletingEvent._id}`,
         {
           method: "DELETE",
           headers: {
@@ -241,7 +260,13 @@ export default function ManageEventsPage() {
         }
       );
 
-      const data = await res.json();
+      if (res.status === 401) {
+        toast.error("Your session expired. Please log in again.");
+        router.push("/login");
+        return;
+      }
+
+      const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
         toast.error(data.message || data.msg || "Failed to delete event.");

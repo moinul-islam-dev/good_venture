@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
     AddCircleIcon,
@@ -98,14 +99,14 @@ export function CreateEventForm({ organizerEmail }: CreateEventFormProps) {
                 return;
             }
 
+            // organizerEmail is derived from the verified JWT on the server.
             const eventData = {
-                title,
+                title: title.trim(),
                 eventType,
                 eventDate,
-                location,
-                thumbnailUrl,
-                description,
-                organizerEmail,
+                location: location.trim(),
+                thumbnailUrl: thumbnailUrl.trim(),
+                description: description.trim(),
             };
 
             // ২. Endpoint হবে "/events" এবং headers-এ Authorization যুক্ত হবে
@@ -118,14 +119,21 @@ export function CreateEventForm({ organizerEmail }: CreateEventFormProps) {
                 body: JSON.stringify(eventData),
             });
 
-            const data = await res.json();
+            if (res.status === 401) {
+                setError("Your session expired. Please log in again.");
+                router.push("/login");
+                return;
+            }
+
+            const data = await res.json().catch(() => ({}));
 
             if (!res.ok) {
                 setError(data.message || data.msg || "Failed to create event.");
                 return;
             }
 
-            router.push("/manage-events");
+            toast.success("Event created successfully!");
+            router.push("/upcoming-events");
             router.refresh();
         } catch {
             setError("Something went wrong. Please try again.");
@@ -138,7 +146,7 @@ export function CreateEventForm({ organizerEmail }: CreateEventFormProps) {
         <div className="space-y-5">
             {/* Top Back Link */}
             <Link
-                href="/notes"
+                href="/upcoming-events"
                 className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
                 <HugeiconsIcon icon={ArrowLeft02Icon} size={17} />
