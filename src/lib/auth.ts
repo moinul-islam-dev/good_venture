@@ -13,7 +13,7 @@ if (!mongoURI) {
 }
 
 const client = new MongoClient(mongoURI);
-const db = client.db("notes-manager");
+const db = client.db("good-venture");
 
 const githubClientId = process.env.GITHUB_CLIENT_ID;
 const githubClientSecret = process.env.GITHUB_CLIENT_SECRET;

@@ -7,6 +7,11 @@ import {
     ArrowUpRight01Icon,
     SparklesIcon,
     FavouriteIcon,
+    Facebook02Icon,
+    NewTwitterIcon,
+    InstagramIcon,
+    Linkedin02Icon,
+    YoutubeIcon,
 } from "@hugeicons/core-free-icons";
 
 const quickLinks = [
@@ -25,18 +30,71 @@ const causeCategories = [
     { label: "Community Donation", badge: "bg-note-peach" },
 ] as const;
 
+const socialPlatforms = [
+    {
+        name: "Facebook",
+        icon: Facebook02Icon,
+    },
+    {
+        name: "X (Twitter)",
+        icon: NewTwitterIcon,
+    },
+    {
+        name: "Instagram",
+        icon: InstagramIcon,
+    },
+    {
+        name: "LinkedIn",
+        icon: Linkedin02Icon,
+    },
+    {
+        name: "YouTube",
+        icon: YoutubeIcon,
+    },
+] as const;
+
 export default function Footer() {
     const currentYear = new Date().getFullYear();
 
     return (
         <footer className="border-t border-border bg-card text-foreground">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-16">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 md:pt-16 md:pb-12">
+                {/* Top Community Banner */}
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-10 mb-12 border-b border-border">
+                    <div className="space-y-1.5">
+                        <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                            <HugeiconsIcon icon={SparklesIcon} size={14} className="text-foreground" />
+                            <span>Together for Every Community</span>
+                        </div>
+                        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+                            Ready to make a local impact?
+                        </h2>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-3">
+                        <Link
+                            href="/upcoming-events"
+                            className="inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-brand-foreground transition-transform duration-200 hover:scale-[1.02]"
+                        >
+                            <span>Explore Events</span>
+                            <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} />
+                        </Link>
+                        <Link
+                            href="/create-event"
+                            className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
+                        >
+                            <span>Host an Initiative</span>
+                        </Link>
+                    </div>
+                </div>
+
+                {/* Main 4-Column Directory */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
-                    {/* Column 1: Brand & Mission */}
-                    <div className="lg:col-span-4 space-y-4">
-                        <Link href="/" className="inline-flex items-center gap-2.5">
-                            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand text-brand-foreground transition-transform duration-200 group-hover:scale-105">
-                                <HugeiconsIcon icon={FavouriteIcon} size={17} />
+                    {/* Column 1: Brand, Mission & Non-Clickable Social Icons */}
+                    <div className="lg:col-span-4 space-y-5">
+                        <Link href="/" className="group inline-flex items-center gap-2.5">
+                            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand text-brand-foreground transition-transform duration-200 group-hover:scale-105">
+                                <HugeiconsIcon icon={FavouriteIcon} size={18} />
                             </span>
                             <span className="text-xl font-bold tracking-tight text-foreground">
                                 Good Venture
@@ -49,15 +107,29 @@ export default function Footer() {
                             Bangladesh.
                         </p>
 
-                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand/20 text-foreground text-xs font-semibold">
-                            <HugeiconsIcon icon={SparklesIcon} size={14} />
-                            <span>Together for Every Community</span>
+                        {/* Social Media Icons (Static / Non-Link) */}
+                        <div className="pt-1">
+                            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                                Follow Our Journey
+                            </p>
+                            <div className="flex items-center gap-2.5">
+                                {socialPlatforms.map((social) => (
+                                    <span
+                                        key={social.name}
+                                        title={social.name}
+                                        aria-hidden="true"
+                                        className="grid size-9 place-items-center rounded-full border border-border bg-background text-muted-foreground select-none transition-colors duration-200 hover:border-brand hover:bg-brand hover:text-brand-foreground"
+                                    >
+                                        <HugeiconsIcon icon={social.icon} size={17} />
+                                    </span>
+                                ))}
+                            </div>
                         </div>
                     </div>
 
                     {/* Column 2: Quick Navigation */}
                     <div className="lg:col-span-3 space-y-4">
-                        <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
                             Explore
                         </h3>
                         <ul className="space-y-2.5">
@@ -81,7 +153,7 @@ export default function Footer() {
 
                     {/* Column 3: Social Causes */}
                     <div className="lg:col-span-2 space-y-4">
-                        <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
                             Initiatives
                         </h3>
                         <ul className="space-y-2.5">
@@ -103,43 +175,29 @@ export default function Footer() {
 
                     {/* Column 4: Contact & HQ */}
                     <div className="lg:col-span-3 space-y-4">
-                        <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
                             Contact Us
                         </h3>
                         <ul className="space-y-3 text-sm text-muted-foreground">
                             <li className="flex items-start gap-2.5">
-                                <HugeiconsIcon
-                                    icon={Location01Icon}
-                                    size={17}
-                                    className="shrink-0 mt-0.5 text-primary"
-                                />
-                                <span>Dhanmondi, Dhaka 1209, Bangladesh</span>
+                                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-muted text-foreground mt-0.5">
+                                    <HugeiconsIcon icon={Location01Icon} size={14} />
+                                </span>
+                                <span className="leading-snug">
+                                    Dhanmondi, Dhaka 1209, Bangladesh
+                                </span>
                             </li>
                             <li className="flex items-center gap-2.5">
-                                <HugeiconsIcon
-                                    icon={Mail01Icon}
-                                    size={17}
-                                    className="shrink-0 text-primary"
-                                />
-                                <a
-                                    href="mailto:hello@goodventure.org"
-                                    className="hover:text-foreground transition-colors"
-                                >
-                                    hello@goodventure.org
-                                </a>
+                                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-muted text-foreground">
+                                    <HugeiconsIcon icon={Mail01Icon} size={14} />
+                                </span>
+                                <span>hello@goodventure.org</span>
                             </li>
                             <li className="flex items-center gap-2.5">
-                                <HugeiconsIcon
-                                    icon={Call02Icon}
-                                    size={17}
-                                    className="shrink-0 text-primary"
-                                />
-                                <a
-                                    href="tel:+8801700000000"
-                                    className="hover:text-foreground transition-colors"
-                                >
-                                    +880 1700-000000
-                                </a>
+                                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-muted text-foreground">
+                                    <HugeiconsIcon icon={Call02Icon} size={14} />
+                                </span>
+                                <span>+880 1700-000000</span>
                             </li>
                         </ul>
                     </div>

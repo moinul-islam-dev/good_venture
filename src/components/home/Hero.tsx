@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { HeroSlider } from "./hero-slider";
 
 export const metadata: Metadata = {
-  title: "StudioSpace — Discover & Book Creative Studios",
+  title: "Good Venture — Discover & Join Community Events",
   description:
-    "Explore verified podcast rooms, 4K video production sets, and cyclorama photography studios on demand.",
+    "Explore verified charity drives, tree plantations, cleanup campaigns, and social impact events across Bangladesh.",
 };
 
 export default function Hero() {

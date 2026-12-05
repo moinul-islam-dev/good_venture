@@ -11,7 +11,7 @@ export interface SendEmailProps {
 
 export async function sendEmail({ to, subject, text, html }: SendEmailProps) {
   const { data, error } = await resend.emails.send({
-    from: "Notes Manager <onboarding@resend.dev>",
+    from: "Good Venture <onboarding@resend.dev>",
     to,
     subject,
     text,
