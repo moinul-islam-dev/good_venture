@@ -1,4 +1,4 @@
-# Social Event Management — Frontend
+# Good Venture — Frontend
 
 A learning-focused frontend project for a Social Event Management application, developed to practice modern frontend development and full-stack application integration.
 
@@ -21,16 +21,19 @@ This repository contains the client-side implementation, while the backend is ma
 - **Code Formatting & Linting:** Biome
 - **Notifications:** React Hot Toast
 - **Database:** MongoDB (through the backend)
+- **Authentication:** BetterAuth and JWT
 
 ## Features
 
-- Modern and responsive user interface.
-- Reusable UI components using Shadcn UI.
-- Type-safe development with TypeScript.
-- Utility-first styling with Tailwind CSS.
-- Icon integration using Huge Icons.
-- Toast notifications using React Hot Toast.
-- Backend API integration for application data and operations.
+- **Discover Events:** Browse upcoming social development events and explore available opportunities.
+- **View Event Details:** Explore detailed information about events, including descriptions, dates, locations, and other relevant information.
+- **Create Events:** Create and publish social development events for the community.
+- **Join Events:** Participate in events organized by other users.
+- **Track Joined Events:** View and keep track of events you have joined, organized by date.
+- **Manage Your Events:** Update or delete events that you have created.
+- **Secure Authentication:** Register and log in to access personalized features.
+- **Responsive Design:** Access the platform across different screen sizes and devices.
+- **Theme Customization:** Switch between light and dark themes.
 
 ## Screenshots
 
@@ -75,7 +78,18 @@ npm install
 Create a `.env.local` file in the root directory and configure the required environment variables.
 
 ```env
-NEXT_PUBLIC_API_URL=your_backend_api_url
+BETTER_AUTH_SECRET=
+BETTER_AUTH_URL=
+
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+
+MONGO_URI=
+
+NEXT_PUBLIC_SERVER_BASE_URL=
 ```
 
 *Update the environment variables according to your actual project configuration.*
@@ -90,9 +104,9 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to view the 
 
 ## Related Repository
 
-**Backend:** [Backend Repository](<backend-repository-url>)
+**Backend:** [Backend Repository](<https://github.com/moinul-islam-dev/good-venture-server>)
 
-The backend is developed separately using Node.js, Express.js, JavaScript, and MongoDB.
+The backend is developed separately using Node.js, Express.js, JavaScript, JWT and MongoDB.
 
 ## Project Purpose
 
